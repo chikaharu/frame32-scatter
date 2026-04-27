@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, experiment, future, main]
+  pull_request:
+    branches: [develop, experiment, future, main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: cargo test / fmt / clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.toml') }}
+          restore-keys: ${{ runner.os }}-cargo-
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+        continue-on-error: true
+      - name: cargo build
+        run: cargo build --all-targets
+        timeout-minutes: 15
+      - name: cargo test
+        run: cargo test
+        timeout-minutes: 15
+      - name: cargo clippy
+        run: cargo clippy --all-targets -- -D warnings
+        continue-on-error: true
+      - name: cargo build example exp_diagonal_entropy
+        run: cargo build --release --example exp_diagonal_entropy
+        timeout-minutes: 10
+      - name: cargo build example exp_even_bit
+        run: cargo build --release --example exp_even_bit
+        timeout-minutes: 10
+      - name: cargo build example bench_crc_impls
+        run: cargo build --release --example bench_crc_impls
+        timeout-minutes: 10
+
+  changelog-reminder:
+    name: CHANGELOG reminder
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify CHANGELOG.md was updated
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          if git diff --name-only "$base" HEAD | grep -q '^CHANGELOG.md$'; then
+            echo "CHANGELOG.md updated."
+          else
+            echo "::warning::CHANGELOG.md was not updated in this PR. If this is a user-visible change, please add a Unreleased entry."
+          fi

@@ -1,0 +1,26 @@
+[package]
+name        = "frame32-scatter"
+version     = "0.1.0"
+edition     = "2021"
+license     = "Apache-2.0"
+description = "Research crate for 1024-bit Frame32 CRC-32C scatter patterns, error injectors, parity layouts, and conditional-entropy sweep."
+repository  = "https://github.com/chikaharu/frame32-scatter"
+readme      = "README.md"
+keywords    = ["crc", "crc32c", "frame", "research", "scatter"]
+categories  = ["algorithms", "encoding"]
+
+[dependencies]
+crc32c = "0.6"
+rand   = "0.8"
+
+[[example]]
+name = "exp_diagonal_entropy"
+path = "examples/exp_diagonal_entropy.rs"
+
+[[example]]
+name = "exp_even_bit"
+path = "examples/exp_even_bit.rs"
+
+[[example]]
+name = "bench_crc_impls"
+path = "examples/bench_crc_impls.rs"
