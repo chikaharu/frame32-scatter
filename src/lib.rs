@@ -22,6 +22,10 @@
 //! - [`stats`]      — Wilson detection-rate intervals + entropy helpers
 //! - [`bench`]      — Min/median/p99 latency + frames-per-second harness
 //! - [`bool_ops`]   — XNOR / NAND / XOR3 helpers used by `crc_impls`
+//! - [`hybrid_hadamard`] — `HybridFrame4`: 4-frame group (HW CRC inside,
+//!                        Hadamard `[4, 1, 4]` outer) recovering 1..3
+//!                        fully-wiped inner frames at full HW speed
+//!                        (Task #37)
 //!
 //! # Research conclusions (Tasks #23–#26)
 //! See `docs/diagonal_entropy.md`, `docs/even_bit_detection.md`,
@@ -50,6 +54,7 @@ pub mod bool_ops;
 pub mod crc_impls;
 pub mod data;
 pub mod entropy_sweep;
+pub mod hybrid_hadamard;
 pub mod inject;
 pub mod parity_layer;
 pub mod scatter;
