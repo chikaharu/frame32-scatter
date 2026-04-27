@@ -1,0 +1,8 @@
+path	iters	ns_per_op	wire_bytes_per_op	MiB_per_s
+solo_frame32	500000	35.95	128	3395.3
+hybrid_frame4	500000	147.86	512	3302.4
+
+# information-bit cost (solo carries 31 info bits per frame, hybrid carries 31 info bits per 4-frame group)
+solo_frame32 ns/info_bit  : 1.160
+hybrid_frame4 ns/info_bit : 4.770 (4.11× solo)
+hybrid wire-throughput / solo wire-throughput : 0.973
