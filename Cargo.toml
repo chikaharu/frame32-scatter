@@ -24,3 +24,11 @@ path = "examples/exp_even_bit.rs"
 [[example]]
 name = "bench_crc_impls"
 path = "examples/bench_crc_impls.rs"
+
+[[example]]
+name = "exp_hybrid_hadamard"
+path = "examples/exp_hybrid_hadamard.rs"
+
+[[example]]
+name = "bench_hybrid"
+path = "examples/bench_hybrid.rs"

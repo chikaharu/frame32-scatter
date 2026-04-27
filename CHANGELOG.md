@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`hybrid_hadamard` module** (`src/hybrid_hadamard.rs`).
+  New `HybridFrame4` type: a 4 × `Frame32` group (= 512 wire bytes)
+  carrying one 31-bit information word with per-frame CRC-32C +
+  outer `[4, 1, 4]` Hadamard simplex (repetition) code.
+  Decoder uses inner-CRC erasure indication, so up to **3 of 4
+  inner frames may be fully wiped** and the group still recovers
+  the info word.
+- `examples/exp_hybrid_hadamard.rs` — 6 error class × 1..4
+  simultaneously corrupted frame sweep (5 000 trials per cell,
+  Wilson 95 % CIs). Reproduces the headline result: 100 %
+  correction up to k = 3, 100 % detection at k = 4.
+- `examples/bench_hybrid.rs` — solo `Frame32::verify_crc` vs.
+  `HybridFrame4::verify_all` HW-path throughput micro-bench.
+- `docs/hybrid_hadamard.md`, `docs/hybrid_hadamard_data.tsv`,
+  `docs/hybrid_hadamard_bench.txt` — full write-up + raw runs.
+
+
+
 ## [0.1.0] — 2026-04-27
 
 ### Added
